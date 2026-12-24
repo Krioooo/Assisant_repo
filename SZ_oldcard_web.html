@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#087B79" name="theme-color"/>
+<title>深圳智慧养老颐年卡｜全市通办，一卡多用</title>
+<style>
+
+:root{
+  --ink:#16181c; --ink-2:#4a4f57; --ink-3:#7a808a;
+  --line:#e4e7ec; --bg-soft:#f4f6f9; --card:#ffffff;
+  --brand:#1B3A6B; --brand-soft:#eaf0f8;
+  --green:#1f7a3d; --green-bg:#e7f4ec;
+  --gold:#8a6417; --gold-bg:#fff6dd;
+  --red:#b5121b; --red-bg:#fdecec;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:17px;line-height:1.75;color:var(--ink);background:var(--bg-soft);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 20px 64px;}
+
+/* 板块头 */
+.sec-head{max-width:820px;margin-bottom:28px;}
+.sec-head h2{font-size:30px;line-height:1.3;letter-spacing:-.3px;}
+.sec-head .lead{margin-top:12px;color:var(--ink-2);font-size:18px;}
+.sec-head .notice{
+  margin-top:16px;padding:12px 16px;border-left:4px solid var(--brand);
+  background:var(--brand-soft);border-radius:0 10px 10px 0;font-size:16px;color:var(--ink-2);
+}
+
+/* 卡片网格 */
+.bank-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.bank-card{
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+  padding:22px 22px 20px;border-top:5px solid var(--brand);display:flex;flex-direction:column;
+}
+.bank-card--full{grid-column:1 / -1;}
+.bank-card.pab{border-top-color:var(--green);}
+.bank-card.bocom{border-top-color:#0f5fa8;}
+.bank-card.cmb{border-top-color:var(--red);}
+.bank-card.icbc{border-top-color:#a8691a;}
+.bank-card.ccb{border-top-color:#3a4a5c;}
+
+.bank-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;}
+.bank-name{font-size:22px;font-weight:700;letter-spacing:-.2px;}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.badge{font-size:13px;padding:3px 10px;border-radius:20px;font-weight:600;white-space:nowrap;}
+.badge--green{background:var(--green-bg);color:var(--green);}
+.badge--blue{background:var(--brand-soft);color:var(--brand);}
+.badge--red{background:var(--red-bg);color:var(--red);}
+.badge--gold{background:var(--gold-bg);color:var(--gold);}
+
+.bank-block{margin-top:12px;}
+.bank-block h4{font-size:15px;font-weight:700;color:var(--brand);letter-spacing:.5px;margin-bottom:4px;}
+.bank-block p{font-size:16px;color:var(--ink-2);}
+.bank-block p strong{color:var(--ink);}
+
+.tip-box{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.65;}
+.tip-box--gold{background:var(--gold-bg);color:var(--gold);border-left:4px solid #e0a800;}
+.tip-box--gold strong{color:#6b4e10;}
+
+/* 网点分组 */
+.branch-list{margin-top:8px;}
+.branch-group{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;}
+.branch-group:last-child{border-bottom:none;}
+.branch-district{flex:0 0 74px;font-weight:700;color:var(--brand);}
+.branch-names{color:var(--ink-2);flex:1;}
+
+/* 电话按钮 */
+.call-row{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.call-btn{
+  display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;
+  text-decoration:none;font-size:18px;font-weight:700;padding:12px 22px;border-radius:999px;
+  transition:transform .15s ease,opacity .15s ease;
+}
+.call-btn:hover{opacity:.9;transform:translateY(-1px);}
+.call-btn svg{width:18px;height:18px;fill:currentColor;}
+.call-hint{font-size:14px;color:var(--ink-3);flex:1;min-width:160px;}
+
+/* 上门服务 */
+.home-service{
+  margin-top:22px;background:linear-gradient(135deg,#1B3A6B,#28538f);
+  color:#fff;border-radius:var(--radius);padding:26px 24px;
+}
+.home-service h3{font-size:22px;margin-bottom:8px;}
+.home-service p{font-size:16px;color:rgba(255,255,255,.9);}
+.home-service .hotlines{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.home-service .hotline{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+  text-decoration:none;font-size:15px;font-weight:600;padding:8px 16px;border-radius:999px;
+}
+.home-service .foot-note{margin-top:12px;font-size:14px;color:rgba(255,255,255,.75);}
+
+/* 决策表 */
+.decision{margin-top:26px;background:var(--card);border-radius:var(--radius);border:1px solid var(--line);padding:22px;}
+.decision h3{font-size:21px;margin-bottom:4px;}
+.decision .sub{font-size:15px;color:var(--ink-3);margin-bottom:16px;}
+.decision table{width:100%;border-collapse:collapse;}
+.decision th,.decision td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top;}
+.decision th{background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px;}
+.decision td:first-child{font-weight:600;color:var(--ink);width:48%;}
+.decision td:last-child{color:var(--ink-2);}
+.decision tr:last-child td{border-bottom:none;}
+.decision td strong{color:var(--brand);}
+
+/* 脚注 */
+.footnotes{margin-top:20px;padding:16px 18px;background:#eef0f3;border-radius:12px;font-size:14px;line-height:1.7;color:var(--ink-3);}
+.footnotes p+p{margin-top:6px;}
+.footnotes strong{color:var(--ink-2);}
+
+/* 响应式 */
+@media(max-width:860px){
+  .bank-grid{grid-template-columns:1fr;}
+  .sec-head h2{font-size:24px;}
+  .bank-card{padding:18px;}
+}
+@media(max-width:640px){
+  body{font-size:16px;}
+  .wrap{padding:24px 16px 48px;}
+  .branch-district{flex:0 0 62px;font-size:14px;}
+  .branch-names{font-size:14px;}
+  .decision{padding:16px;}
+  .decision table,.decision thead,.decision tbody,.decision tr,.decision td{display:block;}
+  .decision thead{display:none;}
+  .decision tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:12px;background:#fbfcfd;}
+  .decision td{border:none;padding:6px 0;}
+  .decision td:first-child{width:auto;}
+  .decision td::before{content:attr(data-label);display:block;font-size:13px;font-weight:700;color:var(--ink-3);margin-bottom:2px;}
+  .call-btn{width:100%;justify-content:center;font-size:17px;}
+}
+
+
+/* 移动端优先：所有详细资料默认收起 */
+.bank-accordion { display:block; padding:0; overflow:hidden; }
+.bank-accordion > .bank-summary { display:flex; flex-direction:column; gap:6px; list-style:none; cursor:pointer; padding:18px 20px; min-height:72px; position:relative; }
+.bank-accordion > .bank-summary::-webkit-details-marker, .extra-summary::-webkit-details-marker { display:none; }
+.bank-accordion > .bank-summary::after { content:"+"; position:absolute; right:20px; top:18px; font-size:26px; line-height:1; font-weight:400; color:var(--brand); }
+.bank-accordion[open] > .bank-summary::after { content:"−"; }
+.bank-summary .bank-head { padding-right:38px; margin-bottom:0; }
+.bank-summary .badges { margin:0; padding-right:32px; }
+.summary-action { font-size:14px; color:var(--ink-3); }
+.bank-content { padding:0 20px 20px; border-top:1px solid var(--line); }
+.bank-content .bank-block:first-child { margin-top:16px; }
+.bank-accordion:focus-within { outline-offset:3px; }
+.bank-summary:focus-visible, .extra-summary:focus-visible, .call-btn:focus-visible { outline:3px solid #0d78bf; outline-offset:3px; }
+.extra-accordion { overflow:hidden; }
+.extra-summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; min-height:50px; }
+.extra-summary strong { font-size:20px; }
+.extra-summary span { font-size:14px; opacity:.8; white-space:nowrap; }
+.home-service .extra-summary strong { color:#fff; }
+.decision .extra-summary strong { color:var(--ink); }
+.footnotes .extra-summary strong { color:var(--ink-2); font-size:17px; }
+.home-service[open] .extra-summary, .decision[open] .extra-summary, .footnotes[open] .extra-summary { margin-bottom:12px; }
+.home-service .hotline { min-height:44px; display:inline-flex; align-items:center; }
+.call-btn { border:0; cursor:pointer; font-family:inherit; min-height:48px; }
+.call-btn svg { flex:none; width:18px; height:18px; }
+@media(max-width:640px) { .bank-summary .bank-name {font-size:20px;} .bank-accordion > .bank-summary {padding:16px;} .bank-content {padding:0 16px 18px;} .bank-grid {gap:12px;} .home-service {padding:20px 18px;} }
+/* 可拨打或复制号码的弹层，解决部分预览器无法唤起拨号盘的问题 */
+.phone-overlay[hidden] {display:none!important;}
+.phone-overlay {position:fixed; inset:0; z-index:1000; display:flex; align-items:flex-end; justify-content:center; background:rgba(15,25,39,.58); padding:16px;}
+.phone-dialog {background:#fff; color:#16181c; width:min(100%,440px); border-radius:18px; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.15);}
+.phone-dialog h3 {font-size:21px; margin:0 0 6px;}
+.phone-dialog .phone-number {font-size:34px; color:#1B3A6B; font-weight:800; letter-spacing:1px; margin:10px 0 18px;}
+.phone-actions {display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.phone-actions a, .phone-actions button {display:flex; align-items:center; justify-content:center; min-height:50px; border-radius:12px; padding:8px; font-size:16px; font-weight:700; font-family:inherit; text-decoration:none; cursor:pointer;}
+.phone-actions a {background:#1B3A6B; color:white; border:1px solid #1B3A6B;}
+.phone-actions button {background:#eef3f9; color:#1B3A6B; border:1px solid #cbd6e5;}
+.phone-close {margin-top:12px; width:100%; min-height:44px; border:0; border-radius:10px; background:#f4f6f9; color:#454b55; font-size:16px; cursor:pointer;}
+.phone-status {font-size:14px; min-height:22px; color:#1f7a3d; margin-top:8px;}
+
+/* 全市统一指南视觉系统 */
+:root { --brand:#087B79; --brand-soft:#eaf5f2; --ink:#202b2e; --ink-2:#526267; --ink-3:#68777b; --bg-soft:#f5f8f7; --line:#e0e9e6; }
+body {font-size:17px; background:var(--bg-soft); line-height:1.7;}
+.wrap {max-width:1020px; margin:auto; padding:0 18px 64px;}
+.site-header {background:#fff;border-bottom:1px solid var(--line);}
+.site-header .head-inner {max-width:1020px;margin:auto;padding:17px 18px;display:flex;align-items:center;gap:10px;}
+.site-mark {width:31px;height:31px;background:#087B79;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800;flex:none;}
+.site-brand {font-weight:800;font-size:17px;letter-spacing:.2px;color:#163d3b;}
+.hero {background:linear-gradient(135deg,#edf8f3,#e7f3f3 75%,#f9fbf7);padding:30px 22px 26px;border-radius:0 0 20px 20px;border:1px solid #dcebe5;border-top:0;}
+.hero-eyebrow {color:#087B79;font-size:14px;font-weight:800;letter-spacing:.8px;margin-bottom:8px;}
+.hero h1 {font-size:clamp(26px,4vw,39px);line-height:1.3;letter-spacing:-.6px;color:#193637;}
+.hero h1 em {font-style:normal;color:#087B79;display:block;margin-top:4px;}
+.hero-lead {color:#4b6466;font-size:16px;margin-top:13px;max-width:760px;}
+.quick-facts {display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+.quick-facts span {background:#fff;border:1px solid #d9e9e4;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;color:#225f5a;}
+.hero-three {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;}
+.hero-three .step {background:rgba(255,255,255,.9);border:1px solid #d9e8e2;border-radius:12px;padding:13px 14px;}
+.hero-three .step small {display:block;color:#68817d;font-size:13px;font-weight:700;}
+.hero-three .step strong {display:block;font-size:16px;color:#173f3c;margin-top:3px;}
+.intro {font-size:15px;color:#647478;margin:20px 4px 14px;}
+.main-sections {display:flex;flex-direction:column;gap:12px;}
+.main-section {background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;}
+.main-section > summary {list-style:none;display:flex;align-items:center;gap:14px;cursor:pointer;padding:17px 18px;min-height:76px;}
+.main-section > summary::-webkit-details-marker {display:none;}
+.sec-num {width:38px;height:38px;flex:none;display:grid;place-items:center;background:#eaf5f2;color:#087B79;font-size:15px;font-weight:800;border-radius:11px;}
+.sec-copy {flex:1;min-width:0;}
+.sec-copy strong {display:block;font-size:20px;line-height:1.35;color:#223536;}
+.sec-copy small {display:block;font-size:14px;color:#69787a;margin-top:3px;}
+.sec-arrow {width:22px;height:22px;flex:none;color:#087B79;transition:transform .15s ease;}
+.main-section[open] .sec-arrow {transform:rotate(180deg);}
+.main-section > .section-body {border-top:1px solid var(--line);padding:20px;}
+.section-body h3 {font-size:20px;line-height:1.45;margin:0 0 12px;color:#193e3c;}
+.section-body h4 {font-size:17px;margin:18px 0 6px;color:#254d4a;}
+.section-body p {margin:0 0 12px;}
+.section-body p:last-child {margin-bottom:0;}
+.note {background:#edf6f3;border-left:4px solid #087B79;border-radius:0 10px 10px 0;padding:12px 14px;color:#2f5752;font-size:15px;margin:12px 0;}
+.note--warm {background:#fff8e9;border-left-color:#c99b35;color:#76581b;}
+.entry-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0;}
+.entry-card {border:1px solid #e0eae7;background:#fbfdfc;border-radius:12px;padding:16px;}
+.entry-card strong {display:block;font-size:18px;color:#214a46;}
+.entry-card small {font-size:14px;color:#65777a;display:block;margin-top:6px;}
+.chips {display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px;}
+.chips span {font-size:14px;color:#28625a;background:#eaf5f2;padding:4px 10px;border-radius:7px;}
+.steps {counter-reset:step;list-style:none;padding:0;margin:12px 0;display:grid;gap:10px;}
+.steps li {counter-increment:step;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fcfdfd;}
+.steps li:before {content:counter(step);flex:none;width:27px;height:27px;display:grid;place-items:center;background:#087B79;color:#fff;border-radius:50%;font-size:14px;font-weight:800;}
+.method {border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-bottom:12px;}
+.method h3 {margin-bottom:6px;}
+.faq {border:1px solid var(--line);border-radius:11px;margin-bottom:9px;overflow:hidden;}
+.faq > summary {list-style:none;padding:13px 15px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:12px;}
+.faq > summary::-webkit-details-marker {display:none;}
+.faq > summary:after {content:'+';color:#087B79;font-size:22px;line-height:1;}
+.faq[open] > summary:after {content:'−';}
+.faq > div {border-top:1px solid var(--line);padding:12px 15px;color:#536365;}
+.rights-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.rights-grid > div {padding:15px;border-radius:12px;background:#f7faf9;border:1px solid var(--line);}
+.rights-grid strong {color:#214e49;display:block;margin-bottom:5px;}
+.footer {padding:30px 4px 15px;color:#69777b;font-size:14px;}
+.footer strong {color:#385f5a;}
+.footer a {color:#087B79;font-weight:800;text-decoration:none;}
+/* 将上传的银行网点子模块嵌入全市指南，不重复创建整页背景。 */
+.bank-integration .sec-head {margin-bottom:18px;}
+.bank-integration .sec-head h2 {font-size:22px;}
+.bank-integration .sec-head .lead {font-size:16px;}
+.bank-integration .bank-grid {gap:12px;}
+.bank-integration .bank-card {border-top-width:4px;}
+.bank-integration .bank-accordion > .bank-summary {min-height:64px;}
+.bank-integration .bank-summary .bank-name {font-size:19px;}
+.bank-integration .home-service {background:linear-gradient(135deg,#0c6667,#168582);}
+.bank-integration .call-btn {background:#087B79;}
+.bank-integration .badge--blue {background:#eaf0f8;color:#1B3A6B;}
+.bank-integration .branch-group {align-items:flex-start;}
+.bank-integration .decision th {background:#eaf5f2;color:#087B79;}
+.bank-integration .decision td strong {color:#087B79;}
+.bank-integration .footnotes {background:#f3f6f5;}
+.bank-integration .sec-head .notice {background:#edf6f3;}
+.phone-dialog .phone-number {color:#087B79;}
+.phone-actions a {background:#087B79;border-color:#087B79;}
+.phone-actions button {color:#087B79;}
+.main-section > summary:focus-visible,.faq > summary:focus-visible,.bank-summary:focus-visible {outline:3px solid #0b807f;outline-offset:-3px;}
+@media(max-width:720px) {
+  .wrap {padding:0 12px 45px;}
+  .hero {padding:25px 18px 22px;}
+  .hero-three {grid-template-columns:1fr;gap:7px;}
+  .hero-three .step {display:flex;align-items:center;gap:12px;padding:9px 12px;}
+  .hero-three .step small {min-width:65px;}
+  .hero-three .step strong {margin:0;font-size:15px;}
+  .entry-grid,.rights-grid {grid-template-columns:1fr;}
+  .main-section > summary {padding:15px 13px;gap:11px;min-height:70px;}
+  .sec-copy strong {font-size:18px;}
+  .sec-copy small {font-size:13px;}
+  .main-section > .section-body {padding:16px 14px;}
+  .bank-integration .bank-summary .bank-name {font-size:18px;}
+  .bank-integration .bank-grid {grid-template-columns:1fr;}
+  .bank-integration .sec-head .lead {font-size:15px;}
+  .bank-integration .sec-head h2 {font-size:20px;}
+  .bank-integration .home-service {padding:18px 16px;}
+  .bank-integration .extra-summary {align-items:flex-start;}
+  .bank-integration .extra-summary strong {font-size:17px;}
+  .bank-integration .extra-summary span {font-size:12px;}
+  .bank-integration .decision {padding:16px;}
+  .bank-integration .branch-district {flex:0 0 61px;}
+  .bank-integration .branch-names {overflow-wrap:anywhere;}
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="head-inner"><span aria-hidden="true" class="site-mark">深</span><span class="site-brand">深圳智慧养老颐年卡 · 办理指南</span></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-eyebrow">深圳长者便民服务指南</div>
+<h1>深圳智慧养老颐年卡<em>全市通办，一卡多用</em></h1>
+<p class="hero-lead">经深圳市政府同意、市民政局主导发行的养老电子身份凭证卡，集身份识别、敬老优待、政策性津贴发放、银行储蓄卡、市政城市一卡通等功能于一体。</p>
+<div class="quick-facts"><span>年满60周岁</span><span>在深圳居住</span><span>不限深圳户籍</span></div>
+
+</section>
+<p class="intro">按顺序查看即可。以下栏目默认收起，点击标题展开详细说明。</p>
+<div class="main-sections">
+<details class="main-section" id="eligibility"><summary><span class="sec-num">01</span><span class="sec-copy"><strong>办理条件</strong><small>谁能办？需要带什么？</small></span><svg aria-hidden="true" class="sec-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></summary><div class="section-body">
+<h3>年满60周岁，在深圳居住即可申请</h3>
+<p>适用于在深圳市居住、年满60周岁的老年人，包括深圳户籍、非深圳户籍及港澳台老年人。</p>
+<div class="chips"><span>深圳户籍</span><span>非深圳户籍</span><span>港澳台居民</span></div>
+<h4>办理材料</h4>
+<p>内地居民：本人最新有效居民身份证原件、本人实名手机。港澳台居民：港澳台居民居住证、本人手机。</p>
+<div class="note note--warm"><strong>请注意：</strong>线上申请目前仅支持居民身份证；使用港澳台居民居住证等其他证件的长者，请咨询合作银行网点办理。</div>
+</div></details>
+<details class="main-section" id="channels"><summary><span class="sec-num">02</span><span class="sec-copy"><strong>全市办理入口</strong><small>深乐颐年 · i深圳 · 五家合作银行</small></span><svg aria-hidden="true" class="sec-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></summary><div class="section-body">
+<h3>线上办理，有三类官方渠道</h3>
+<div class="entry-grid">
+<div class="entry-card"><strong>“深乐颐年”微信服务号</strong><small>在微信中搜索官方服务号，按照办卡指引操作。</small></div>
+<div class="entry-card"><strong>“i深圳”微信小程序 / APP</strong><small>进入“办事”→“养老”→“智慧养老颐年卡”，选择开卡银行并填报资料。</small></div>
+<div class="entry-card"><strong>五家合作银行官方渠道</strong><small>平安银行、中国建设银行、中国工商银行、交通银行、招商银行的官方 APP 或微信小程序，也可预约网点办理。</small></div>
+</div>
+<div class="note">以下渠道由深圳市民政局统一部署，市民可根据自身情况任选其一，无需重复申请。</div>
+<p style="font-size:15px;color:#65777a;">请在微信或应用商店内搜索官方名称，核对认证主体后再填写个人信息。</p>
+</div></details>
+<details class="main-section" id="banks"><summary><span class="sec-num">03</span><span class="sec-copy"><strong>五家合作银行 · 去哪家网点？</strong><small>按银行查看网点、适老服务和客服电话</small></span><svg aria-hidden="true" class="sec-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></summary><div class="section-body bank-integration"><div class="bank-grid">
+
+<details class="bank-card pab bank-accordion"><summary class="bank-summary"><div class="bank-head"><span class="bank-name">平安银行</span></div><div class="badges">
+<span class="badge badge--green">全市网点</span>
+<span class="badge badge--green">现场制卡覆盖广</span>
+</div><span class="summary-action">点击展开办理详情</span></summary><div class="bank-content">
+
+
+<div class="bank-block">
+<h4>适老服务细节</h4>
+<p>设有绿色通道与爱心服务窗口，提供协助填单、大字服务、方言服务；网点配老花镜、血压计、大字版存折等。60 岁以上客户拨打 95511 可直接进入人工服务。</p>
+</div>
+<div class="bank-block">
+<h4>网点区域示意</h4>
+<p style="font-size:14px;color:var(--ink-3);">示例网点，非完整清单，以银行客服查询为准。</p>
+<div class="branch-list">
+<div class="branch-group"><span class="branch-district">福田区</span><span class="branch-names">中心区支行、车公庙支行、华新支行</span></div>
+<div class="branch-group"><span class="branch-district">罗湖区</span><span class="branch-names">人民南支行</span></div>
+<div class="branch-group"><span class="branch-district">宝安区</span><span class="branch-names">宝安支行、沙井支行、新城支行</span></div>
+<div class="branch-group"><span class="branch-district">南山区</span><span class="branch-names">深圳分行营业部</span></div>
+</div>
+</div>
+<div class="call-row">
+<button class="call-btn" data-bank="平安银行" data-phone="95511" type="button"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"></path></svg>拨打 95511</button>
+<span class="call-hint">出发前致电网点，确认当日制卡设备状态。</span>
+</div>
+</div></details>
+
+<details class="bank-card bocom bank-accordion"><summary class="bank-summary"><div class="bank-head"><span class="bank-name">交通银行</span></div><div class="badges">
+<span class="badge badge--green">全市网点</span>
+<span class="badge badge--blue">16 家社银合作专窗</span>
+</div><span class="summary-action">点击展开办理详情</span></summary><div class="bank-content">
+
+
+<div class="bank-block">
+<h4>差异化亮点</h4>
+<p>16 家社银合作网点均设标准化“社银合作专窗”，<strong>社保与金融业务可一窗通办</strong>，适合同时有社保业务需求的老人。</p>
+</div>
+<div class="bank-block">
+<h4>社银网点区域分布</h4>
+<p style="font-size:14px;color:var(--ink-3);">区域示意，非完整清单，以 95559 查询为准。</p>
+<div class="branch-list">
+<div class="branch-group"><span class="branch-district">福田区</span><span class="branch-names">营业部、福田支行、华融支行</span></div>
+<div class="branch-group"><span class="branch-district">罗湖区</span><span class="branch-names">罗湖支行</span></div>
+<div class="branch-group"><span class="branch-district">南山区</span><span class="branch-names">南山支行</span></div>
+<div class="branch-group"><span class="branch-district">宝安区</span><span class="branch-names">前海分行、宝安支行、松岗支行</span></div>
+<div class="branch-group"><span class="branch-district">龙岗区</span><span class="branch-names">龙岗支行、布吉支行</span></div>
+<div class="branch-group"><span class="branch-district">其他各区</span><span class="branch-names">龙华、坪山、盐田、光明、大鹏、深汕各 1 家</span></div>
+</div>
+</div>
+<div class="call-row">
+<button class="call-btn" data-bank="交通银行" data-phone="95559" type="button"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"></path></svg>拨打 95559</button>
+<span class="call-hint">确认就近社银网点的颐年卡办理与制卡状态。</span>
+</div>
+</div></details>
+
+<details class="bank-card cmb bank-card--full bank-accordion"><summary class="bank-summary"><div class="bank-head"><span class="bank-name">招商银行</span></div><div class="badges">
+<span class="badge badge--blue">全市网点可申请</span>
+<span class="badge badge--red">部分网点现场领卡</span>
+</div><span class="summary-action">点击展开办理详情</span></summary><div class="bank-content">
+
+
+<div class="bank-block">
+<h4>实时制卡网点（按区域）</h4>
+<div class="branch-list">
+<div class="branch-group"><span class="branch-district">福田区</span><span class="branch-names">深圳分行营业部、福田支行、侨香支行、梅林支行、益田支行、百花支行、皇岗支行、大学城支行、总行大厦营业部</span></div>
+<div class="branch-group"><span class="branch-district">南山区</span><span class="branch-names">蛇口支行、高新园科创支行、常兴支行、西丽支行、前海分行营业部、软件基地支行、南山科创支行</span></div>
+<div class="branch-group"><span class="branch-district">罗湖区</span><span class="branch-names">罗湖支行、翠竹支行</span></div>
+<div class="branch-group"><span class="branch-district">龙岗区</span><span class="branch-names">龙岗支行、坂田支行、布吉支行（现场即时拿卡优先推荐）</span></div>
+<div class="branch-group"><span class="branch-district">龙华区</span><span class="branch-names">龙华支行</span></div>
+<div class="branch-group"><span class="branch-district">宝安区</span><span class="branch-names">西乡支行、沙井支行</span></div>
+<div class="branch-group"><span class="branch-district">光明区</span><span class="branch-names">光明支行</span></div>
+<div class="branch-group"><span class="branch-district">盐田区</span><span class="branch-names">盐田支行</span></div>
+</div>
+</div>
+<div class="bank-block">
+<h4>适老服务细节</h4>
+<p>所有网点配备“招牌向导”，提供一对一全流程陪伴；设爱心绿色通道；行动不便者可预约上门，工作人员携带设备到家采集信息、受理申请。</p>
+</div>
+<div class="call-row">
+<button class="call-btn" data-bank="招商银行" data-phone="95555" type="button"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"></path></svg>拨打 95555</button>
+<span class="call-hint">查询就近实时制卡网点的当日状态。</span>
+</div>
+</div></details>
+
+<details class="bank-card icbc bank-accordion"><summary class="bank-summary"><div class="bank-head"><span class="bank-name">工商银行</span></div><div class="badges"><span class="badge badge--gold">部分网点受理</span></div><span class="summary-action">点击展开办理详情</span></summary><div class="bank-content">
+
+
+
+<div class="bank-block"><h4>适老服务细节</h4><p>网点设有敬老爱心窗口、爱心座椅，并配备老花镜、放大镜等便民设施；养老金融特色网点提供长者专员协助。</p></div><div class="bank-block"><h4>网点区域示意</h4><div class="branch-list"><div class="branch-group"><span class="branch-district">福田区</span><span class="branch-names">华强支行</span></div><div class="branch-group"><span class="branch-district">罗湖区</span><span class="branch-names">地王支行</span></div><div class="branch-group"><span class="branch-district">南山区</span><span class="branch-names">华润城支行</span></div><div class="branch-group"><span class="branch-district">宝安区</span><span class="branch-names">桥头支行</span></div></div></div><div class="call-row">
+<button class="call-btn" data-bank="工商银行" data-phone="95588" type="button"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"></path></svg>拨打 95588</button>
+<span class="call-hint">告知所在区域，查询就近可受理网点。</span>
+</div>
+</div></details>
+
+<details class="bank-card ccb bank-accordion"><summary class="bank-summary"><div class="bank-head"><span class="bank-name">建设银行</span></div><div class="badges"><span class="badge badge--gold">部分网点受理</span></div><span class="summary-action">点击展开办理详情</span></summary><div class="bank-content">
+
+
+
+<div class="bank-block"><h4>适老服务细节</h4><p>养老金融特色网点设有“健养安”服务专区，配备轮椅、拐杖、血压仪、老花镜及适老座椅，并开展反诈知识宣传。</p></div><div class="bank-block"><h4>网点区域示意</h4><div class="branch-list"><div class="branch-group"><span class="branch-district">福田区</span><span class="branch-names">八卦岭支行</span></div><div class="branch-group"><span class="branch-district">罗湖区</span><span class="branch-names">凤凰支行</span></div><div class="branch-group"><span class="branch-district">南山区</span><span class="branch-names">南油支行</span></div><div class="branch-group"><span class="branch-district">宝安区</span><span class="branch-names">石岩支行</span></div></div></div><div class="call-row">
+<button class="call-btn" data-bank="建设银行" data-phone="95533" type="button"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"></path></svg>拨打 95533</button>
+<span class="call-hint">查询就近受理网点，或确认八卦岭支行状态。</span>
+</div>
+</div></details>
+</div><details class="home-service extra-accordion"><summary class="extra-summary"><strong>不方便出门？五家银行都可以预约上门</strong><span>点击展开</span></summary>
+<p>行动不便、卧病在床或住院的老年人，可联系任意一家合作银行的网点，预约上门办卡。银行登记后安排工作人员上门采集信息、受理申请。</p>
+<p style="margin-top:8px;">招行明确说明，预约后工作人员携带设备到家，现场采集信息、受理申请；平安银行也有为行动不便老人在车内完成办理、后续上门激活的案例。</p>
+<div class="hotlines">
+<a class="hotline" href="tel:95511">平安 95511</a>
+<a class="hotline" href="tel:95559">交通 95559</a>
+<a class="hotline" href="tel:95555">招商 95555</a>
+<a class="hotline" href="tel:95588">工商 95588</a>
+<a class="hotline" href="tel:95533">建设 95533</a>
+</div>
+<p class="foot-note">拨打时说明“需要预约上门办理颐年卡”，银行会登记并安排后续。</p>
+</details>
+<div class="note"><strong>出发前请先致电：</strong>告知所在区或街道，确认<strong>最近可办网点、预约方式、是否支持现场即时制卡</strong>。</div>
+</div></details>
+<details class="main-section" id="apply"><summary><span class="sec-num">04</span><span class="sec-copy"><strong>怎么办？三种办理方式</strong><small>线上申请 · 网点办理 · 上门办理</small></span><svg aria-hidden="true" class="sec-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></summary><div class="section-body">
+<div class="method"><h3>方式一 · 线上自助申请</h3><p>长者本人或家属协助，通过“深乐颐年”、“i深圳”或五家合作银行官方渠道申请。</p>
+<ol class="steps"><li>填写开卡资料，选择发卡银行。</li><li>按页面指引选择邮寄到家或支行取卡（以渠道实际提供选项为准）。</li><li>收到卡片后，按照银行通知预约并办理激活。</li></ol>
+<div class="note note--warm"><strong>重要提醒：</strong>邮寄卡免费寄送，但到家时处于未激活状态；未激活卡可以存钱，不能取钱，须完成激活后才能正常使用金融功能。</div></div>
+<div class="method"><h3>方式二 · 合作银行网点办理</h3><p>本人持有效身份证件和本人实名手机，联系五家合作银行确认最近可办网点，按网点安排申请、领卡和激活。部分网点支持现场制卡。</p></div>
+<div class="method"><h3>方式三 · 预约上门办理</h3><p>行动不便、卧病在床或住院的长者，可拨打银行电话咨询，具体上门时间与服务范围以银行安排为准。</p></div>
+</div></details>
+<details class="main-section" id="activate"><summary><span class="sec-num">05</span><span class="sec-copy"><strong>领卡后如何激活？</strong><small>现场取卡和邮寄到家，两种情况</small></span><svg aria-hidden="true" class="sec-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></summary><div class="section-body">
+<h3>领到卡后，按发卡银行指引激活</h3>
+<div class="method"><h4>网点领卡 / 支行取卡</h4><p>本人携带有效身份证件和本人实名手机，按发卡银行安排，在指定网点办理激活。</p></div>
+<div class="method"><h4>邮寄到家</h4><p>收到卡后按照短信或用卡指引预约，携带<strong>颐年卡、本人有效身份证件、本人实名手机</strong>前往预约网点激活。</p></div>
+<div class="note note--warm"><strong>邮寄卡未激活前不能取钱。</strong>请先完成激活，再使用金融功能。</div>
+</div></details>
+<details class="main-section" id="benefits"><summary><span class="sec-num">06</span><span class="sec-copy"><strong>持卡可以享受什么？</strong><small>出行优待 · 敬老服务 · 政策补贴</small></span><svg aria-hidden="true" class="sec-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></summary><div class="section-body">
+<h3>一卡多用，享受符合条件的长者服务</h3>
+<div class="rights-grid">
+<div><strong>出行与公共文化</strong><p>按深圳现行规定享受市内公共交通、部分公共文化场所等敬老优待。</p></div>
+<div><strong>医疗与便民服务</strong><p>按相关规定享受符合条件的长者医疗、法律及公共服务优待。</p></div>
+<div><strong>政策性补贴</strong><p>颐年卡可作为高龄津贴、居家养老服务补助等政策性资金的发放载体。</p></div>
+<div><strong>金融与身份功能</strong><p>兼具养老电子身份凭证、银行储蓄卡等功能，按银行规则使用。</p></div>
+</div>
+<div class="note note--warm"><strong>免费交通：</strong>深圳市内公交、地铁等优待按最新政策执行，轨道交通等限普通车厢。<br/><strong>高龄津贴、长者饭堂等补贴：</strong>符合条件者仍需按规定另行申请，不会因为办卡自动到账。</div>
+</div></details>
+<details class="main-section" id="faq"><summary><span class="sec-num">07</span><span class="sec-copy"><strong>常见问题</strong><small>户籍、银行选择、邮寄激活、补贴等</small></span><svg aria-hidden="true" class="sec-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></summary><div class="section-body">
+<details class="faq"><summary>不是深圳户籍，可以办理吗？</summary><div>可以。在深圳居住且年满60周岁的非深圳户籍老年人，也可按规定申请。</div></details>
+<details class="faq"><summary>港澳台长者怎么办理？</summary><div>持港澳台居民居住证和本人手机，先联系合作银行确认受理网点；线上申办目前仅支持居民身份证。</div></details>
+<details class="faq"><summary>五家合作银行，应该选哪一家？</summary><div>颐年卡政策权益一致。建议根据距离、网点是否受理、是否支持现场制卡等因素选择，出发前电话确认。</div></details>
+<details class="faq"><summary>邮寄到家的卡能直接取钱吗？</summary><div>不能。邮寄到家的卡尚未激活，需本人按发卡银行指引到预约网点完成激活。</div></details>
+<details class="faq"><summary>办理颐年卡后，高龄津贴会自动到账吗？</summary><div>不会。高龄津贴需要符合条件并按规定另行申请，颐年卡是发放载体之一。</div></details>
+<details class="faq"><summary>父母行动不便，可以预约上门吗？</summary><div>可联系合作银行咨询预约上门服务，具体服务范围与安排以银行答复为准。</div></details>
+<details class="faq"><summary>颐年卡收取账户管理费吗？</summary><div>部分基础费用可能按相关规定减免，具体费用及减免范围以发卡银行开户时的最新说明为准。</div></details>
+</div></details>
+</div>
+<footer class="footer"><p><strong>信息来源：</strong>深圳市民政局及合作银行公开办理资料。</p><p><strong>官方咨询：</strong>深圳市民政局 <a href="tel:25839135">25839135</a>。合作银行客服电话请在“去哪家网点”栏目查看。</p><p><strong>线上渠道：</strong>“深乐颐年”微信服务号、“i深圳”微信小程序 / APP、五家合作银行官方渠道。</p><p>合作银行名单、可办网点、制卡能力、政策权益及费用等信息可能调整，具体以深圳市民政局及银行最新公布或确认的内容为准。本页面为便民信息设计稿，并非官方业务办理系统。</p></footer>
+</main>
+<div class="phone-overlay" hidden="" id="phoneOverlay" role="presentation"><div aria-labelledby="phoneTitle" aria-modal="true" class="phone-dialog" role="dialog"><h3 id="phoneTitle">联系合作银行</h3><p>请确认号码后选择操作</p><div class="phone-number" id="phoneNumber"></div><div class="phone-actions"><a href="tel:95511" id="dialPhone">拨打电话</a><button id="copyPhone" type="button">复制号码</button></div><div aria-live="polite" class="phone-status" id="phoneStatus"></div><button class="phone-close" id="closePhone" type="button">关闭</button></div></div>
+<script>
+/* 同一时间仅展开一个主栏目；子层级银行、FAQ 可独立展开。 */
+(function(){
+ const sections=[...document.querySelectorAll('.main-section')];
+ sections.forEach(section=>section.addEventListener('toggle',()=>{if(section.open){sections.forEach(other=>{if(other!==section)other.open=false;});}}));
+})();
+
+(function(){
+  var overlay=document.getElementById('phoneOverlay');
+  var number=document.getElementById('phoneNumber');
+  var title=document.getElementById('phoneTitle');
+  var dial=document.getElementById('dialPhone');
+  var status=document.getElementById('phoneStatus');
+  var previousFocus=null;
+  document.querySelectorAll('[data-phone]').forEach(function(button){
+    button.addEventListener('click',function(){
+      previousFocus=button;
+      var phone=button.getAttribute('data-phone');
+      title.textContent=button.getAttribute('data-bank')+' · 客服热线';
+      number.textContent=phone;
+      dial.href='tel:'+phone;
+      status.textContent='';
+      overlay.hidden=false;
+      document.getElementById('closePhone').focus();
+    });
+  });
+  function close(){overlay.hidden=true;if(previousFocus)previousFocus.focus();}
+  document.getElementById('closePhone').addEventListener('click',close);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)close();});
+  document.getElementById('copyPhone').addEventListener('click',async function(){
+    var phone=number.textContent;
+    try{
+      if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(phone);}
+      else{
+        var t=document.createElement('textarea');t.value=phone;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+        if(!document.execCommand('copy'))throw new Error('copy failed');t.remove();
+      }
+      status.textContent='号码已复制，可以打开拨号盘粘贴。';
+    }catch(e){status.textContent='无法自动复制，请长按上方号码复制。';}
+  });
+})();
+
+</script>
+</body></html>
